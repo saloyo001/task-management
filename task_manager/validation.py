@@ -15,13 +15,10 @@ def validate_task_description(description):
 
 
 def validate_due_date(due_date):
-    if len(due_date) != 10:
-        print("Invalid date. Use YYYY-MM-DD.")
-        return False
+    due_date = due_date.strip()
 
     try:
         datetime.strptime(due_date, "%Y-%m-%d")
         return True
     except ValueError:
-        print("Invalid date. Use YYYY-MM-DD.")
-        return False
+        raise ValueError("Invalid date. Use YYYY-MM-DD.")
